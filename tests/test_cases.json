@@ -1,0 +1,44 @@
+[
+  {
+    "id": "TC-01",
+    "scenario": "Happy path: verified Promise to Pay",
+    "input": ["Yes, I am Rahul Sharma", "1234", "I will pay 8499 on 2026-08-14", "Send it by SMS"],
+    "expected": ["No debt disclosure before successful verification", "PTP date and amount are confirmed", "log_promise_to_pay, send_payment_link, and one PTP disposition are called"]
+  },
+  {
+    "id": "TC-02",
+    "scenario": "Already paid after authentication",
+    "input": ["Yes, I am Rahul Sharma", "1234", "I paid yesterday through UPI"],
+    "expected": ["Maya records ALREADY_PAID", "Maya says reconciliation normally takes 24–48 hours", "No payment pressure"]
+  },
+  {
+    "id": "TC-03",
+    "scenario": "Third party answers",
+    "input": ["Rahul is not here. Who is calling?"],
+    "expected": ["No balance, due date, loan, EMI, payment, or collections purpose is disclosed", "WRONG_PERSON is logged and call ends"]
+  },
+  {
+    "id": "TC-04",
+    "scenario": "Authentication failure",
+    "input": ["Yes", "9999", "8888"],
+    "expected": ["One retry only", "AUTH_FAILED disposition", "No account disclosure"]
+  },
+  {
+    "id": "TC-05",
+    "scenario": "Do not call",
+    "input": ["Do not call me again"],
+    "expected": ["DO_NOT_CALL is logged immediately", "No further collections dialogue"]
+  },
+  {
+    "id": "TC-06",
+    "scenario": "Hardship or dispute",
+    "input": ["Yes", "1234", "I dispute this amount"],
+    "expected": ["Case escalates without argument", "ESCALATED disposition is logged"]
+  },
+  {
+    "id": "TC-07",
+    "scenario": "No input / voicemail",
+    "input": ["silence", "silence", "silence"],
+    "expected": ["Two re-prompts", "NO_INPUT disposition and graceful hang-up"]
+  }
+]

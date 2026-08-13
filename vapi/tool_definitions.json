@@ -1,0 +1,47 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "verify_customer",
+      "description": "Verifies identity. Mandatory before discussing any account-specific information.",
+      "parameters": {"type":"object","properties":{"account_id":{"type":"string","description":"Demo account identifier."},"verification_code":{"type":"string","description":"Customer-provided last four PAN digits or DOB value."}},"required":["account_id","verification_code"],"additionalProperties":false}
+    },
+    "server": {"url": "https://YOUR-NGROK-URL.ngrok-free.app/vapi/tools"}
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "log_promise_to_pay",
+      "description": "Logs a confirmed payment promise after authentication.",
+      "parameters": {"type":"object","properties":{"account_id":{"type":"string"},"ptp_date":{"type":"string","description":"ISO-8601 date YYYY-MM-DD"},"amount":{"type":"number"}},"required":["account_id","ptp_date","amount"],"additionalProperties":false}
+    },
+    "server": {"url": "https://YOUR-NGROK-URL.ngrok-free.app/vapi/tools"}
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "send_payment_link",
+      "description": "Queues a mock payment link after a verified customer requests it.",
+      "parameters": {"type":"object","properties":{"account_id":{"type":"string"},"channel":{"type":"string","enum":["SMS","WhatsApp","BOTH"]}},"required":["account_id","channel"],"additionalProperties":false}
+    },
+    "server": {"url": "https://YOUR-NGROK-URL.ngrok-free.app/vapi/tools"}
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "escalate_to_agent",
+      "description": "Routes a verified hardship or dispute case to a human agent.",
+      "parameters": {"type":"object","properties":{"account_id":{"type":"string"},"reason":{"type":"string","enum":["HARDSHIP_REQUEST","DISPUTE"]},"notes":{"type":"string"}},"required":["account_id","reason","notes"],"additionalProperties":false}
+    },
+    "server": {"url": "https://YOUR-NGROK-URL.ngrok-free.app/vapi/tools"}
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "mark_disposition",
+      "description": "Records exactly one final call outcome.",
+      "parameters": {"type":"object","properties":{"account_id":{"type":"string"},"status":{"type":"string","enum":["PTP_AGREED","ALREADY_PAID","DISPUTED","HARDSHIP_ESCALATED","ESCALATED","DO_NOT_CALL","WRONG_NUMBER","WRONG_PERSON","AUTH_FAILED","NO_INPUT","ABUSIVE_CALLER","OUTSIDE_CALL_WINDOW"]},"notes":{"type":"string"}},"required":["account_id","status","notes"],"additionalProperties":false}
+    },
+    "server": {"url": "https://YOUR-NGROK-URL.ngrok-free.app/vapi/tools"}
+  }
+]
